@@ -9,7 +9,7 @@ import {
     getAuth
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-// Configurações do projeto
+// Configurações do projeto - Gardenia
 const firebaseConfig = {
     apiKey: "AIzaSyCWtKMLZDq6-nuEL-2xoXJcQc2OeUIN52w",
     authDomain: "smarthome-a8707.firebaseapp.com",
