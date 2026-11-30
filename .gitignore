@@ -4,3 +4,6 @@
 .vscode/launch.json
 .vscode/ipch
 Site/firebase.js
+.env
+include/secrets.h
+

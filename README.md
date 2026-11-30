@@ -2,12 +2,29 @@
 
 Controle de **2 lâmpadas** (2 relés) via internet. Um site web (com login) envia comandos ao **Firebase Realtime Database**, e um **ESP32** conectado ao Wi-Fi escuta o banco em tempo real e aciona um módulo relé que liga/desliga a lâmpada.
 
-```
+<!-- ```
  ┌──────────────┐   set(true/false)    ┌───────────────────────────┐   stream (SSE)   ┌─────────┐   GPIO   ┌───────┐
  │  Site (web)  │ ───────────────────► │ Firebase Realtime Database│ ───────────────► │  ESP32  │ ───────► │ Relés │
  │ login + botão│ ◄─────────────────── │       /lampadas           │                  │         │          │Lâmp. │
  └──────────────┘   onValue (estado)   └───────────────────────────┘                  └─────────┘          └───────┘
           └────────── Firebase Auth (e-mail/senha) ──────────┘  └──── Firebase Auth (e-mail/senha) ────┘
+``` -->
+
+```mermaid
+flowchart LR
+    Site["Site (Web)\nLogin + Botões"]
+    Auth["Firebase Auth\n(E-mail / Senha)"]
+    DB[("Firebase Realtime Database\n/lampadas")]
+    ESP32["ESP32"]
+    Reles["Relés\n(Lâmpadas 1 e 2)"]
+
+    Site -- "set(true/false)" --> DB
+    DB -- "onValue (estado)" --> Site
+    DB -- "stream (SSE)" --> ESP32
+    ESP32 -- "GPIO (25, 33)" --> Reles
+
+    Site -. "Autentica" .-> Auth
+    ESP32 -. "Autentica" .-> Auth
 ```
 
 ## Estrutura do repositório

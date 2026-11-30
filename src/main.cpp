@@ -6,23 +6,27 @@
 #include <WiFiClientSecure.h>
 #include <FirebaseClient.h>
 
-// =====================================
-// DADOS DO WIFI
-// =====================================
-
-#define WIFI_SSID "IFPI_Visitante"
-#define WIFI_PASSWORD "bwUXNdpft0mR9f"
+// As credenciais de Wi-Fi e Firebase sao geradas automaticamente a partir do .env
+// pelo script load_env.py durante o build (ou executando: python3 load_env.py).
+#include "secrets.h"
 
 // =====================================
-// DADOS DO FIREBASE
+// DADOS DO WIFI (Configuracao anterior - Gardenia)
 // =====================================
 
-#define API_KEY "AIzaSyCWtKMLZDq6-nuEL-2xoXJcQc2OeUIN52w"
+// #define WIFI_SSID "IFPI_Visitante"
+// #define WIFI_PASSWORD "bwUXNdpft0mR9f"
 
-#define USER_EMAIL "vs3661552@gmail.com"
-#define USER_PASSWORD "Gard1234@"
+// =====================================
+// DADOS DO FIREBASE (Configuracao anterior - Gardenia)
+// =====================================
 
-#define DATABASE_URL "https://smarthome-a8707-default-rtdb.firebaseio.com"
+// #define API_KEY "AIzaSyCWtKMLZDq6-nuEL-2xoXJcQc2OeUIN52w"
+
+// #define USER_EMAIL "vs3661552@gmail.com"
+// #define USER_PASSWORD "Gard1234@"
+
+// #define DATABASE_URL "https://smarthome-a8707-default-rtdb.firebaseio.com"
 
 // =====================================
 // CONFIGURACAO DO RELE
