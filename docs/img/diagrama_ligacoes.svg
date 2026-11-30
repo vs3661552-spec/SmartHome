@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="100%" height="100%" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2f2ee"/>
+    </linearGradient>
+    <filter id="sh4" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="820" height="420" rx="18" fill="url(#bg4)"/>
+
+  <text x="410" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="#133854">Diagrama de Ligações (Esquema Elétrico do SmartHome)</text>
+  <text x="410" y="55" text-anchor="middle" font-size="13" fill="#475569">Conexões entre o ESP32, o Módulo Relé de 2 Canais (Lâmpadas 1 e 2) e o Buzzer (Alarme Sonoro)</text>
+
+  <!-- ESP32 Block (Left) -->
+  <g filter="url(#sh4)">
+    <rect x="45" y="85" width="210" height="295" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2.5"/>
+    <rect x="75" y="105" width="150" height="65" rx="6" fill="#cbd5e1"/>
+    <text x="150" y="137" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">ESP32 DevKit</text>
+    <text x="150" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Wi-Fi + Firebase Stream</text>
+
+    <!-- Pin badges on ESP32 -->
+    <rect x="135" y="192" width="110" height="26" rx="5" fill="#0f9d76"/>
+    <text x="190" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GPIO 25</text>
+
+    <rect x="135" y="228" width="110" height="26" rx="5" fill="#0284c7"/>
+    <text x="190" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GPIO 33</text>
+
+    <rect x="135" y="264" width="110" height="26" rx="5" fill="#f59e0b"/>
+    <text x="190" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GPIO 14</text>
+
+    <rect x="135" y="300" width="110" height="26" rx="5" fill="#ef4444"/>
+    <text x="190" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">VIN / 5V</text>
+
+    <rect x="135" y="336" width="110" height="26" rx="5" fill="#475569"/>
+    <text x="190" y="353" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GND</text>
+  </g>
+
+  <!-- Relay Module Block (Top Right) -->
+  <g filter="url(#sh4)">
+    <rect x="370" y="85" width="225" height="175" rx="12" fill="#991b1b" stroke="#7f1d1d" stroke-width="2.5"/>
+    <text x="482" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Módulo Relé 2 Canais</text>
+
+    <rect x="385" y="128" width="75" height="24" rx="4" fill="#0f9d76"/>
+    <text x="422" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">IN1</text>
+
+    <rect x="385" y="158" width="75" height="24" rx="4" fill="#0284c7"/>
+    <text x="422" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">IN2</text>
+
+    <rect x="385" y="188" width="75" height="24" rx="4" fill="#ef4444"/>
+    <text x="422" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">VCC (5V)</text>
+
+    <rect x="385" y="218" width="75" height="24" rx="4" fill="#475569"/>
+    <text x="422" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">GND</text>
+
+    <!-- Relays K1 & K2 -->
+    <rect x="478" y="130" width="102" height="50" rx="6" fill="#2563eb"/>
+    <text x="529" y="153" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">RELÉ 1 (K1)</text>
+    <text x="529" y="170" text-anchor="middle" font-size="10" fill="#dbeafe">COM / NO</text>
+
+    <rect x="478" y="192" width="102" height="50" rx="6" fill="#2563eb"/>
+    <text x="529" y="215" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">RELÉ 2 (K2)</text>
+    <text x="529" y="232" text-anchor="middle" font-size="10" fill="#dbeafe">COM / NO</text>
+  </g>
+
+  <!-- Lamps (Far Right) -->
+  <g filter="url(#sh4)">
+    <rect x="650" y="122" width="130" height="62" rx="12" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+    <circle cx="678" cy="153" r="15" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+    <text x="678" y="158" text-anchor="middle" font-size="14">💡</text>
+    <text x="734" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">Lâmpada 1</text>
+    <text x="734" y="166" text-anchor="middle" font-size="10" fill="#64748b">/lampada/lampada1</text>
+
+    <rect x="650" y="192" width="130" height="62" rx="12" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+    <circle cx="678" cy="223" r="15" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+    <text x="678" y="228" text-anchor="middle" font-size="14">💡</text>
+    <text x="734" y="220" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">Lâmpada 2</text>
+    <text x="734" y="236" text-anchor="middle" font-size="10" fill="#64748b">/lampada/lampada2</text>
+  </g>
+
+  <!-- Buzzer Block (Bottom Right) -->
+  <g filter="url(#sh4)">
+    <rect x="370" y="285" width="225" height="95" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="545" cy="332" r="30" fill="#334155" stroke="#64748b" stroke-width="2"/>
+    <circle cx="545" cy="332" r="10" fill="#090d16"/>
+    <text x="442" y="310" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Buzzer (Alarme)</text>
+
+    <rect x="385" y="320" width="90" height="22" rx="4" fill="#f59e0b"/>
+    <text x="430" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Pino (+) / S</text>
+
+    <rect x="385" y="348" width="90" height="22" rx="4" fill="#475569"/>
+    <text x="430" y="363" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Pino (-) / GND</text>
+  </g>
+
+  <!-- Wiring Lines -->
+  <!-- GPIO 25 -> IN1 -->
+  <path d="M245 205 H305 V140 H385" fill="none" stroke="#0f9d76" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- GPIO 33 -> IN2 -->
+  <path d="M245 241 H320 V170 H385" fill="none" stroke="#0284c7" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- GPIO 14 -> Buzzer (+) -->
+  <path d="M245 277 H335 V331 H385" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- VIN 5V -> Relay VCC -->
+  <path d="M245 313 H350 V200 H385" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- GND -> Relay GND and Buzzer GND -->
+  <path d="M245 349 H360 V230 H385" fill="none" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M360 349 V359 H385" fill="none" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="360" cy="349" r="4.5" fill="#475569"/>
+
+  <!-- Relays -> Lamps -->
+  <path d="M580 155 H650" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6,4"/>
+  <path d="M580 217 H650" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6,4"/>
+</svg>

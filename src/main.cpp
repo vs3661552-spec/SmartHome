@@ -29,17 +29,35 @@
 // #define DATABASE_URL "https://smarthome-a8707-default-rtdb.firebaseio.com"
 
 // =====================================
-// CONFIGURACAO DO RELE
+// CONFIGURACAO DO RELE E BUZZER
 // =====================================
 
 #define RELE1 25
 #define RELE2 33
+#define BUZZER_PIN 14
 
 // Muitos modulos de rele sao ativados com nivel BAIXO.
 // Se a lampada acender invertida, troque para true/false.
 #define RELE_ATIVO_EM_NIVEL_BAIXO false
 
 const int PINOS_RELE[2] = {RELE1, RELE2};
+
+// Toca uma sequencia de bipes de alarme no buzzer (porta 14)
+void tocarAlarmeSonoro() {
+
+    Serial.println("BUZZER: ALARME SONORO ACIONADO!");
+
+    for (int ciclo = 0; ciclo < 3; ciclo++) {
+        for (int bip = 0; bip < 2; bip++) {
+            digitalWrite(BUZZER_PIN, HIGH);
+            delay(150);
+
+            digitalWrite(BUZZER_PIN, LOW);
+            delay(100);
+        }
+        delay(250);
+    }
+}
 
 void acionarRele(int indice, bool ligado) {
 
@@ -110,7 +128,7 @@ void processarDados(AsyncResult &resultado) {
 
         if (stream.isStream()) {
 
-            // O stream escuta o no "/lampadas". Dois tipos de evento:
+            // O stream escuta o no "/lampada". Dois tipos de evento:
             //  - caminho "/"          -> JSON com todas as lampadas (evento inicial)
             //  - caminho "/lampadaN"  -> valor booleano de uma lampada
             String caminho = stream.dataPath();
@@ -133,6 +151,10 @@ void processarDados(AsyncResult &resultado) {
             } else if (caminho == "/lampada2") {
 
                 acionarRele(1, stream.to<bool>());
+
+            } else if (caminho == "/alarmeSonoro") {
+
+                tocarAlarmeSonoro();
             }
         }
     }
@@ -148,6 +170,8 @@ void setup() {
 
     pinMode(RELE1, OUTPUT);
     pinMode(RELE2, OUTPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
+    digitalWrite(BUZZER_PIN, LOW);
 
     // Mantem os reles desligados inicialmente
     acionarRele(0, false);
@@ -199,11 +223,11 @@ void setup() {
 
     Serial.println("Firebase configurado!");
 
-    // Escutar alteracoes das lampadas (/lampadas/lampada1 e /lampadas/lampada2)
+    // Escutar alteracoes das lampadas (/lampada/lampada1 e /lampada/lampada2)
 
     Database.get(
         cliente,
-        "/lampadas",
+        "/lampada",
         processarDados,
         true,
         "monitorLampadas"

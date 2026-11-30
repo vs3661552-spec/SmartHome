@@ -7,50 +7,175 @@
 
     <title>SmartHome - Controle de Iluminação</title>
 
-    <link rel="stylesheet" href="/Site/style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <main class="container">
+    <!-- FORMAS DECORATIVAS DE FUNDO -->
+    <div class="bg-decor bg-decor-top-right" aria-hidden="true"></div>
+    <div class="bg-decor bg-decor-bottom-left" aria-hidden="true"></div>
+    <div class="bg-decor bg-decor-bottom-right" aria-hidden="true"></div>
 
-        <h1>SmartHome</h1>
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-brand">
+                <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M8 22L24 9L40 22V40C40 41.1046 39.1046 42 38 42H10C8.89543 42 8 41.1046 8 40V22Z" stroke="#109e78" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 28.5C20.866 24.634 27.134 24.634 31 28.5" stroke="#109e78" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M20.5 32.5C22.433 30.567 25.567 30.567 27.5 32.5" stroke="#109e78" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="24" cy="36" r="1.8" fill="#109e78"/>
+                </svg>
+                <span class="brand-text"><strong class="brand-dark">Smart</strong><strong class="brand-green">Home</strong></span>
+            </div>
 
-        <p class="subtitle">Controle inteligente de iluminação</p>
+            <nav class="navbar-links" aria-label="Menu principal">
+                <a href="#inicio" class="nav-item active">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/>
+                    </svg>
+                    <span>Início</span>
+                </a>
+                <a href="#secaoAgenda" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/>
+                    </svg>
+                    <span>Automação</span>
+                </a>
+                <a href="#secaoAgenda" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 3"/>
+                    </svg>
+                    <span>Histórico</span>
+                </a>
+                <a href="#telaControle" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Configurações</span>
+                </a>
+            </nav>
 
+            <div class="navbar-profile" title="Perfil do usuário">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="white" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c0-3.866 3.582-7 8-7s8 3.134 8 7"/>
+                </svg>
+            </div>
+        </div>
+    </header>
 
+    <main class="container" id="inicio">
+
+        <!-- BANNER HERO ILUSTRADO -->
+        <section class="hero-banner">
+            <div class="hero-illustration" aria-hidden="true">
+                <svg viewBox="0 0 210 135" width="175" height="115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sinal Wi-Fi acima da chaminé -->
+                    <path d="M135 20C143 12 156 12 164 20" stroke="#109e78" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M140 27C145.5 21.5 153.5 21.5 159 27" stroke="#109e78" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="149.5" cy="33" r="3" fill="#109e78"/>
+
+                    <!-- Árvores fundo esquerda -->
+                    <circle cx="33" cy="95" r="14" fill="#109e78"/>
+                    <circle cx="48" cy="85" r="18" fill="#19b388"/>
+                    <circle cx="42" cy="105" r="13" fill="#0d8a68"/>
+                    <rect x="46" y="102" width="4" height="18" rx="2" fill="#0f324c"/>
+
+                    <!-- Corpo da casa -->
+                    <path d="M58 68L108 32L158 68V120H58V68Z" fill="#ffffff"/>
+                    <path d="M58 68L108 32L158 68V74L108 38L58 74V68Z" fill="#dce7f0"/>
+
+                    <!-- Chaminé e Telhado -->
+                    <rect x="132" y="40" width="13" height="22" rx="2" fill="#133854"/>
+                    <path d="M46 72L108 26L170 72" stroke="#133854" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Janela iluminada -->
+                    <rect x="74" y="76" width="24" height="24" rx="3" fill="#fbbf24" stroke="#133854" stroke-width="3"/>
+                    <line x1="86" y1="76" x2="86" y2="100" stroke="#133854" stroke-width="2.5"/>
+                    <line x1="74" y1="88" x2="98" y2="88" stroke="#133854" stroke-width="2.5"/>
+
+                    <!-- Porta -->
+                    <rect x="115" y="78" width="22" height="42" rx="3" fill="#133854"/>
+                    <circle cx="131" cy="99" r="2" fill="#80d4be"/>
+
+                    <!-- Arbustos direita -->
+                    <circle cx="162" cy="104" r="14" fill="#19b388"/>
+                    <circle cx="176" cy="110" r="11" fill="#109e78"/>
+                    <circle cx="150" cy="113" r="9" fill="#0d8a68"/>
+                </svg>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-title-wrap">
+                    <h1><span class="title-dark">Smart</span><span class="title-green">Home</span></h1>
+                    <svg class="hero-sparkles" viewBox="0 0 36 36" width="30" height="30" fill="none" aria-hidden="true">
+                        <line x1="6" y1="14" x2="10" y2="4" stroke="#109e78" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="14" y1="20" x2="25" y2="11" stroke="#109e78" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="17" y1="28" x2="30" y2="27" stroke="#109e78" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <p class="subtitle">Controle inteligente de iluminação</p>
+            </div>
+        </section>
 
         <!-- TELA DE LOGIN -->
         <section class="card" id="telaLogin">
 
-            <h2>Acesse sua conta</h2>
-
-            <p class="descricao">
-                Entre para controlar sua iluminação.
-            </p>
+            <div class="card-header">
+                <div class="signal-bars" aria-hidden="true">
+                    <span class="bar bar-1"></span>
+                    <span class="bar bar-2"></span>
+                    <span class="bar bar-3"></span>
+                </div>
+                <div class="card-header-text">
+                    <h2>Acesse sua conta</h2>
+                    <p class="descricao">
+                        Entre para controlar sua iluminação.
+                    </p>
+                </div>
+            </div>
 
             <form id="formLogin">
 
                 <label for="email">E-mail</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Digite seu e-mail"
-                    required
-                >
+                <div class="input-icon-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="M3 7l9 6 9-6"/>
+                    </svg>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
 
                 <label for="senha">Senha</label>
+                <div class="input-icon-wrap">
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <rect x="5" y="11" width="14" height="10" rx="2"/>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
 
-                <input
-                    type="password"
-                    id="senha"
-                    placeholder="Digite sua senha"
-                    required
-                >
-
-                <button type="submit" id="botaoLogin">
-                    ENTRAR
+                <button type="submit" id="botaoLogin" class="btn-primary">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    <span>Entrar</span>
                 </button>
 
             </form>
@@ -59,44 +184,121 @@
 
         </section>
 
-<!-- ====================================== -->
-<!-- ALARME AUTOMÁTICO -->
-<!-- ====================================== -->
 
-<div class="alarme-container">
+        <!-- TELA DE CONTROLE DAS LÂMPADAS + AGENDA -->
+        <section id="telaControle" class="controle-wrapper" hidden>
 
-    <h2>⏰ Alarme da lâmpada</h2>
+            <!-- CARD: CONTROLE DAS 2 LÂMPADAS -->
+            <div class="card">
+                <div class="lampadas-grid">
 
-    <p>Programe um horário para ligar sua lâmpada.</p>
+                    <div class="lampadaItem" data-lampada="lampada1">
 
-    <input type="time" id="alarmeHorario">
+                        <div class="lampada">💡</div>
 
-    <button id="botaoAlarme">
-        ATIVAR ALARME
-    </button>
+                        <h2>Lâmpada 1</h2>
 
-    <button id="botaoCancelarAlarme">
-        CANCELAR ALARME
-    </button>
+                        <p class="status">Conectando...</p>
 
-    <p id="statusAlarme">Nenhum alarme programado.</p>
+                        <button class="botaoLampada btn-primary">
+                            LIGAR LÂMPADA 1
+                        </button>
 
-</div>
-        
+                    </div>
 
-        <!-- TELA DE CONTROLE DA LÂMPADA -->
-        <section class="card" id="telaControle" hidden>
+                    <div class="lampadaItem" data-lampada="lampada2">
 
-            <div class="lampada" id="iconeLampada">💡</div>
+                        <div class="lampada">💡</div>
 
-            <h2>Minha lâmpada</h2>
+                        <h2>Lâmpada 2</h2>
 
-            <p id="status">Lâmpada desligada</p>
+                        <p class="status">Conectando...</p>
 
-            <button id="botaoLampada">
-                LIGAR LÂMPADA
-            </button>
+                        <button class="botaoLampada btn-primary">
+                            LIGAR LÂMPADA 2
+                        </button>
 
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD: ALARME / AGENDA DA LÂMPADA -->
+            <div class="card alarme-container" id="secaoAgenda">
+
+                <div class="card-header">
+                    <div class="alarm-badge" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+                            <circle cx="18" cy="19" r="12" fill="#ff5a5f"/>
+                            <circle cx="18" cy="19" r="9" fill="#ffffff"/>
+                            <path d="M18 14v5l3 2" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M8 9L12 6M28 9L24 6" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-header-text">
+                        <h2>Alarme da lâmpada</h2>
+                        <p class="descricao">
+                            Programe um horário para ligar ou desligar suas lâmpadas.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="formAgenda" class="form-agenda">
+
+                    <label for="agendaLampada">Dispositivo</label>
+                    <select id="agendaLampada">
+                        <option value="todas">Ambas as lâmpadas (1 e 2)</option>
+                        <option value="lampada1">Lâmpada 1</option>
+                        <option value="lampada2">Lâmpada 2</option>
+                    </select>
+
+                    <div class="horarios-grid">
+                        <div>
+                            <label for="horarioLigar">Horário de Ligar</label>
+                            <input type="time" id="horarioLigar">
+                        </div>
+
+                        <div>
+                            <label for="horarioDesligar">Horário de Desligar</label>
+                            <input type="time" id="horarioDesligar">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="botaoAlarme" class="btn-primary">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span>ATIVAR ALARME</span>
+                    </button>
+
+                    <button type="button" id="botaoCancelarAlarme" class="btn-outline">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <line x1="5.7" y1="5.7" x2="18.3" y2="18.3"/>
+                        </svg>
+                        <span>CANCELAR ALARME</span>
+                    </button>
+
+                </form>
+
+                <p id="statusAlarme" class="status-alarme">Nenhum agendamento ativo.</p>
+
+                <ul id="listaAgendamentos" class="lista-agendamentos"></ul>
+
+                <div class="agenda-acoes-json">
+                    <button type="button" id="botaoBaixarJson" class="botaoSecundario">
+                        💾 Baixar agenda.json
+                    </button>
+                    <label for="inputImportarJson" class="botaoSecundario label-importar">
+                        📂 Carregar JSON
+                    </label>
+                    <input type="file" id="inputImportarJson" accept=".json,application/json" hidden>
+                </div>
+
+            </div>
+
+            <!-- BOTÃO SAIR -->
             <button id="botaoSair" class="botaoSair">
                 SAIR DA CONTA
             </button>
@@ -109,7 +311,7 @@
 
     </main>
 
-    <script type="module" src="/Site/script.js"></script>
+    <script type="module" src="./script.js"></script>
 
 </body>
 </html>

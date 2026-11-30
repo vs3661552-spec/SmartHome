@@ -1,125 +1,117 @@
-# SmartHome
+# SmartHome — Controle Inteligente de Iluminação e Alarme com ESP32 & Firebase
 
-Controle de **2 lâmpadas** (2 relés) via internet. Um site web (com login) envia comandos ao **Firebase Realtime Database**, e um **ESP32** conectado ao Wi-Fi escuta o banco em tempo real e aciona um módulo relé que liga/desliga a lâmpada.
+Projeto de automação residencial com **ESP32**, **Firebase Realtime Database**, **Firebase Authentication**, **Módulo Relé de 2 Canais** (para controle de **2 lâmpadas**) e **Buzzer** (alarme sonoro ao acionar agendamentos).
 
-<!-- ```
- ┌──────────────┐   set(true/false)    ┌───────────────────────────┐   stream (SSE)   ┌─────────┐   GPIO   ┌───────┐
- │  Site (web)  │ ───────────────────► │ Firebase Realtime Database│ ───────────────► │  ESP32  │ ───────► │ Relés │
- │ login + botão│ ◄─────────────────── │       /lampadas           │                  │         │          │Lâmp. │
- └──────────────┘   onValue (estado)   └───────────────────────────┘                  └─────────┘          └───────┘
-          └────────── Firebase Auth (e-mail/senha) ──────────┘  └──── Firebase Auth (e-mail/senha) ────┘
-``` -->
+Uma aplicação web moderna (com login, controle em tempo real e agenda persistida em JSON) envia comandos ao **Firebase Realtime Database**, e o **ESP32** conectado ao Wi-Fi escuta o banco em tempo real (via Server-Sent Events / Stream) para acionar os relés e o alarme sonoro.
+
+---
+
+## Arquitetura do Sistema
 
 ```mermaid
 flowchart LR
-    Site["Site (Web)\nLogin + Botões"]
+    Site["Site (Web)\nLogin + Controle + Agenda"]
+    JSON[("Site/agenda.json\nPersistência da Agenda")]
     Auth["Firebase Auth\n(E-mail / Senha)"]
-    DB[("Firebase Realtime Database\n/lampadas")]
-    ESP32["ESP32"]
-    Reles["Relés\n(Lâmpadas 1 e 2)"]
+    DB[("Firebase Realtime Database\n/lampada")]
+    ESP32["ESP32 DevKit"]
+    Reles["Módulo Relé 2 Canais\n(GPIO 25 e GPIO 33)"]
+    Buzzer["Buzzer Alarme Sonoro\n(GPIO 14)"]
 
-    Site -- "set(true/false)" --> DB
-    DB -- "onValue (estado)" --> Site
+    Site -- "set(true/false) + alarmeSonoro" --> DB
+    DB -- "onValue (estado em tempo real)" --> Site
+    Site <--> JSON
     DB -- "stream (SSE)" --> ESP32
-    ESP32 -- "GPIO (25, 33)" --> Reles
+    ESP32 -- "GPIO 25 e 33" --> Reles
+    ESP32 -- "GPIO 14" --> Buzzer
 
     Site -. "Autentica" .-> Auth
     ESP32 -. "Autentica" .-> Auth
 ```
 
-## Estrutura do repositório
+---
+
+## Componentes de Hardware e Ligações
+
+### 1. Diagrama Geral de Ligações
+
+![Diagrama de Ligações do SmartHome](docs/img/diagrama_ligacoes.svg)
+
+| Pino do ESP32 | Conectado a | Função no Projeto |
+|---|---|---|
+| **GPIO 25** (`RELE1`) | Pino `IN1` do Módulo Relé | Liga/desliga a **Lâmpada 1** (`/lampada/lampada1`) |
+| **GPIO 33** (`RELE2`) | Pino `IN2` do Módulo Relé | Liga/desliga a **Lâmpada 2** (`/lampada/lampada2`) |
+| **GPIO 14** (`BUZZER_PIN`) | Pino `(+)` / `S` do Buzzer | Toca o **Alarme Sonoro** quando a agenda liga uma lâmpada (`/lampada/alarmeSonoro`) |
+| **VIN / 5V** | Pino `VCC` do Módulo Relé | Alimentação de 5V para as bobinas do módulo relé |
+| **GND** | `GND` do Módulo Relé e `(-)` do Buzzer | Referência de terra comum do circuito |
+
+---
+
+### 2. Conhecendo os Componentes
+
+#### ESP32 DevKit V1 (`esp32dev`)
+Microcontrolador com Wi-Fi e Bluetooth integrados. Ele se conecta à rede Wi-Fi local, faz login no Firebase Authentication e mantém uma conexão contínua (*stream*) com o Realtime Database para reagir instantaneamente aos comandos do site.
+
+![ESP32 DevKit V1](docs/img/esp32_devkit.svg)
+
+---
+
+#### Módulo Relé de 2 Canais (5V)
+Permite que o sinal lógico de baixa tensão do ESP32 (3,3V nos pinos `GPIO 25` e `GPIO 33`) chaveie com isolamento elétrico cargas maiores, como duas lâmpadas independentes.
+> **Nota sobre acionamento invertido:** Caso o seu módulo relé ative em nível lógico baixo (`LOW`), basta alterar `#define RELE_ATIVO_EM_NIVEL_BAIXO` para `true` em [src/main.cpp](src/main.cpp).
+
+![Módulo Relé de 2 Canais](docs/img/modulo_rele_2ch.svg)
+
+---
+
+#### Buzzer (Porta `GPIO 14`)
+Emite uma sequência de 3 ciclos de bipes duplos sempre que um horário programado na **Agenda do Site** dispara a ação de **ligar** uma ou ambas as lâmpadas.
+
+![Buzzer na Porta 14](docs/img/buzzer.svg)
+
+---
+
+## Estrutura do Repositório
 
 | Caminho | Descrição |
 |---|---|
-| [src/main.cpp](src/main.cpp) | Firmware do ESP32 (Arduino framework): Wi-Fi, autenticação no Firebase, escuta do estado da lâmpada e acionamento dos relés. |
-| [platformio.ini](platformio.ini) | Configuração do PlatformIO (placa `esp32dev`, 115200 baud, dependência `mobizt/FirebaseClient`). |
-| [Site/index.html](Site/index.html) | Interface: tela de login e tela de controle da lâmpada. |
-| [Site/style.css](Site/style.css) | Estilos da interface. |
-| [Site/firebase.js](Site/firebase.js) | Inicialização do Firebase no navegador (app, Database e Auth). |
-| [Site/script.js](Site/script.js) | Lógica do site: login/logout, leitura em tempo real e envio de comandos. |
-| `include/`, `lib/`, `test/` | Pastas padrão do PlatformIO (apenas READMEs). |
+| [src/main.cpp](src/main.cpp) | Firmware do ESP32 (Arduino): conexão Wi-Fi, login no Firebase, leitura em stream de `/lampada`, acionamento dos 2 relés (`GPIO 25`, `GPIO 33`) e do buzzer (`GPIO 14`). |
+| [platformio.ini](platformio.ini) | Configuração do PlatformIO (placa `esp32dev`, `115200` baud, biblioteca `mobizt/FirebaseClient` e script de pré-build `load_env.py`). |
+| [load_env.py](load_env.py) | Script executado automaticamente no build que lê o arquivo `.env` e gera `include/secrets.h` (para o ESP32) e `Site/firebase.js` (para o site). |
+| [.env.example](.env.example) | Modelo de configuração de credenciais de Wi-Fi e Firebase (copie para `.env`). |
+| [Site/index.html](Site/index.html) | Interface web com barra de navegação, banner ilustrado, tela de login, controle das 2 lâmpadas e agenda de alarmes. |
+| [Site/style.css](Site/style.css) | Estilização visual moderna da aplicação web (tema verde-esmeralda SmartHome). |
+| [Site/script.js](Site/script.js) | Lógica do cliente web: autenticação, controle em tempo real das 2 lâmpadas, verificação de horários da agenda, disparo do alarme sonoro e persistência em JSON. |
+| [Site/agenda.json](Site/agenda.json) | Arquivo JSON onde os agendamentos de ligar/desligar ficam persistidos. |
+| [Site/server.py](Site/server.py) | Servidor HTTP em Python para rodar o site localmente com suporte a gravação automática (`PUT`/`POST`) no arquivo `Site/agenda.json`. |
+| [test_firebase_reles.py](test_firebase_reles.py) | Script de teste automatizado que autentica no Firebase, aciona os 2 canais do relé e valida a resposta pelo monitor serial do ESP32. |
 
-## Comunicação com o Firebase
+---
 
-Todo o sistema gira em torno do nó `/lampadas` do Realtime Database (uma chave booleana por lâmpada/relé):
+## Estrutura de Dados no Firebase Realtime Database
 
-```
-/lampadas
-   ├── lampada1 : true | false
-   └── lampada2 : true | false
-```
+Todo o sistema sincroniza através do nó `/lampada` do Realtime Database:
 
-- `true` → lâmpada ligada
-- `false` → lâmpada desligada
-
-O site **escreve** nesse nó; o ESP32 **escuta** esse nó. O Firebase faz o papel de intermediário, então os dois lados não precisam se conhecer nem estar na mesma rede.
-
-### Autenticação
-
-Tanto o site quanto o ESP32 usam **Firebase Authentication (e-mail e senha)**. Só quem está autenticado deve conseguir ler/escrever no banco (controlado pelas *Rules* do Realtime Database no console do Firebase).
-
-- **Site** — [Site/script.js](Site/script.js): `signInWithEmailAndPassword(auth, email, senha)` no envio do formulário. `onAuthStateChanged` alterna entre a tela de login e a tela de controle e, ao logar, inicia o monitoramento do banco. O botão "Sair" chama `signOut`.
-- **ESP32** — [src/main.cpp](src/main.cpp): usa a biblioteca `FirebaseClient` com `UserAuth(API_KEY, USER_EMAIL, USER_PASSWORD)` e `initializeApp(...)`, logando como um usuário de serviço.
-
-### Lado do site (cliente web)
-
-Configuração em [Site/firebase.js](Site/firebase.js): `initializeApp(firebaseConfig)` e exporta `database` (`getDatabase`) e `auth` (`getAuth`), carregados via CDN (`gstatic.com/firebasejs`).
-
-Em [Site/script.js](Site/script.js), `lampada.ref = ref(database, "lampadas/lampadaN")`:
-
-1. **Leitura em tempo real** — `onValue(...)` em cada lâmpada é chamado a cada mudança do valor e atualiza texto, botão e ícone (`atualizarInterface`). Isso mantém vários dispositivos sincronizados.
-2. **Envio de comando** — ao clicar no botão, `set(lampada.ref, !lampada.ligada)` grava o novo estado no banco.
-
-### Lado do ESP32 (firmware)
-
-Em [src/main.cpp](src/main.cpp):
-
-1. Conecta ao Wi-Fi (`WiFi.begin`).
-2. Usa `WiFiClientSecure` (HTTPS) com `setInsecure()` — **não valida o certificado**, adequado só para testes.
-3. Autentica (`initializeApp` + `UserAuth`) e obtém a instância `RealtimeDatabase` apontando para `DATABASE_URL`.
-4. Abre um **stream** em `/lampadas`:
-   `Database.get(cliente, "/lampadas", processarDados, true, "monitorLampadas")` — o parâmetro `true` ativa o modo SSE (Server-Sent Events), de modo que o Firebase envia o valor sempre que ele muda, sem polling.
-5. `processarDados` (callback assíncrono) lê o booleano recebido e aciona o relé correspondente. O stream em `/lampadas` entrega o JSON completo no início (caminho `/`) e depois apenas a lâmpada alterada (`/lampada1` ou `/lampada2`). Se o relé funcionar invertido, ajuste `RELE_ATIVO_EM_NIVEL_BAIXO`.
-6. `loop()` apenas chama `app.loop()`, que mantém autenticação, conexão e callbacks funcionando.
-
-### Fluxo completo de um comando
-
-1. Usuário faz login no site (Firebase Auth).
-2. Clica em **LIGAR LÂMPADA** → `set("lampadas/lampada1", true)`.
-3. O Firebase persiste o valor e notifica os ouvintes: o próprio site (`onValue`) e o ESP32 (stream).
-4. O ESP32 recebe `true`, aciona o relé e imprime `LAMPADA LIGADA!` na serial.
-
-## Hardware
-
-- ESP32 DevKit (`esp32dev`)
-- Módulo relé (pinos `RELE1 = 25`, `RELE2 = 33`)
-- Lâmpada e fonte adequadas (**cuidado com a rede elétrica**)
-
-## Como executar
-
-### Firmware (PlatformIO)
-
-1. Instale o PlatformIO (extensão do VS Code).
-2. Ajuste `upload_port` / `monitor_port` em [platformio.ini](platformio.ini) para a porta da sua máquina (atualmente `COM8`).
-3. Configure em [src/main.cpp](src/main.cpp): `WIFI_SSID`, `WIFI_PASSWORD`, `API_KEY`, `USER_EMAIL`, `USER_PASSWORD` e `DATABASE_URL`.
-4. Compile e envie: `pio run -t upload`; acompanhe com `pio device monitor`.
-
-### Site
-
-Os módulos ES (`import`) exigem servidor HTTP — não abra o `index.html` direto pelo disco:
-
-```bash
-cd Site
-python3 -m http.server 8000
-# acesse http://localhost:8000
+```text
+/lampada
+   ├── lampada1     : true | false        (Estado da Lâmpada 1 - Relé GPIO 25)
+   ├── lampada2     : true | false        (Estado da Lâmpada 2 - Relé GPIO 33)
+   ├── alarmeSonoro : 1796079228965       (Timestamp enviado pela Agenda para tocar o Buzzer no GPIO 14)
+   └── agenda       : [ { id, alvo, ligar, desligar }, ... ]
 ```
 
-Pré-requisitos no console do Firebase: habilitar **Authentication → E-mail/senha**, criar os usuários e definir as *Rules* do Realtime Database para permitir acesso apenas a usuários autenticados, por exemplo:
+- `true` → Lâmpada ligada
+- `false` → Lâmpada desligada
+- `alarmeSonoro` → Sempre que a agenda atinge o horário de **ligar**, ela atualiza `alarmeSonoro` com o timestamp atual, fazendo o ESP32 tocar o buzzer na porta 14 junto com o acendimento das lâmpadas.
+
+### Regras de Segurança (*Rules*) no Firebase
+
+No console do Firebase (**Realtime Database → Regras**), apenas usuários autenticados podem ler e escrever:
 
 ```json
 {
   "rules": {
-    "lampadas": {
+    "lampada": {
       ".read": "auth != null",
       ".write": "auth != null"
     }
@@ -127,7 +119,57 @@ Pré-requisitos no console do Firebase: habilitar **Authentication → E-mail/se
 }
 ```
 
-## Pontos de atenção
+---
 
-- **Credenciais no código**: [src/main.cpp](src/main.cpp) contém senha de Wi-Fi, e-mail e senha do usuário Firebase em texto puro e está versionado. Considere trocá-las, removê-las do histórico e movê-las para um arquivo ignorado pelo git (ex.: `secrets.h` no `.gitignore`). A `apiKey` do `firebaseConfig` do site é pública por natureza; a segurança vem das *Rules* e do Auth.
-- `setInsecure()` desativa a validação TLS; para produção, use o certificado raiz.
+## Como Configurar e Executar
+
+### 1. Configurar Credenciais (`.env`)
+
+Para não expor senhas no GitHub, as credenciais ficam no arquivo `.env` (ignorado pelo `.gitignore`):
+
+1. Copie o arquivo [.env.example](.env.example) para `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Preencha no `.env` os dados do seu Wi-Fi e do seu projeto Firebase (`WIFI_SSID`, `WIFI_PASSWORD`, `USER_EMAIL`, `USER_PASSWORD`, `API_KEY`, `DATABASE_URL`, etc.).
+3. Gere os arquivos de configuração (`include/secrets.h` e `Site/firebase.js`):
+   ```bash
+   python3 load_env.py
+   ```
+   *(Esse comando também roda automaticamente toda vez que você compila o projeto no PlatformIO).*
+
+### 2. Gravar o Firmware no ESP32 (PlatformIO)
+
+Compile e envie o código para o ESP32 conectado via USB:
+
+```bash
+pio run -t upload
+pio device monitor
+```
+
+### 3. Executar o Site (com persistência em `Site/agenda.json`)
+
+Execute o servidor HTTP incluído no projeto:
+
+```bash
+python3 Site/server.py 8000
+```
+
+Depois, abra no navegador:
+- **`http://localhost:8000`**
+
+Faça login com o e-mail e a senha do usuário cadastrado em **Firebase → Authentication → Users**.
+
+---
+
+## Como Funciona a Agenda e o Alarme Sonoro
+
+1. Após fazer login no site, a seção **"Alarme da lâmpada"** é exibida abaixo do controle das 2 lâmpadas.
+2. Escolha o dispositivo (**Ambas as lâmpadas**, **Lâmpada 1** ou **Lâmpada 2**), defina o **Horário de Ligar** e/ou o **Horário de Desligar** e clique em **ATIVAR ALARME**.
+3. O agendamento é salvo imediatamente em:
+   - [Site/agenda.json](Site/agenda.json) (no disco, quando servido por `Site/server.py`, além de permitir baixar/importar o `.json` pelos botões da tela);
+   - `localStorage` do navegador;
+   - `/lampada/agenda` no Firebase Realtime Database.
+4. A cada segundo o site verifica o relógio:
+   - Quando chega o **Horário de Ligar**, o site grava `true` na(s) lâmpada(s) escolhida(s) **e** envia um pulso para `/lampada/alarmeSonoro`, fazendo o ESP32 ligar o(s) relé(s) e tocar o **buzzer na porta 14**.
+   - Quando chega o **Horário de Desligar**, o site grava `false` na(s) lâmpada(s) escolhida(s), desligando o(s) relé(s).

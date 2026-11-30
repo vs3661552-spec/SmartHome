@@ -1,6 +1,19 @@
 /* ======================================
-   CONFIGURAÇÕES GERAIS
+   CONFIGURAÇÕES GERAIS E TEMA SMARTHOME
 ====================================== */
+
+:root {
+    --emerald: #0f9d76;
+    --emerald-hover: #0c8463;
+    --emerald-light: #e3f7f1;
+    --emerald-soft: #bcece0;
+    --navy-dark: #133854;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --bg-page: #f5fbf9;
+    --card-bg: #ffffff;
+}
 
 * {
     margin: 0;
@@ -9,62 +22,301 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
     min-height: 100vh;
-
+    position: relative;
+    overflow-x: hidden;
     display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ======================================
+   FORMAS DECORATIVAS DO FUNDO
+====================================== */
+
+.bg-decor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+}
+
+.bg-decor-top-right {
+    width: 340px;
+    height: 340px;
+    top: 30px;
+    right: -110px;
+    background: radial-gradient(circle, rgba(167, 232, 214, 0.55) 0%, rgba(167, 232, 214, 0.15) 70%, transparent 100%);
+}
+
+.bg-decor-bottom-left {
+    width: 380px;
+    height: 380px;
+    bottom: -140px;
+    left: -120px;
+    background: linear-gradient(135deg, rgba(145, 224, 202, 0.65), rgba(188, 236, 224, 0.25));
+}
+
+.bg-decor-bottom-right {
+    width: 300px;
+    height: 300px;
+    bottom: -120px;
+    right: -80px;
+    background: linear-gradient(135deg, rgba(167, 232, 214, 0.45), rgba(145, 224, 202, 0.6));
+}
+
+
+/* ======================================
+   BARRA DE NAVEGAÇÃO SUPERIOR
+====================================== */
+
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e6f0ed;
+    box-shadow: 0 2px 12px rgba(15, 56, 84, 0.04);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 36px;
+    height: 36px;
+}
+
+.brand-text {
+    font-size: 22px;
+    letter-spacing: -0.3px;
+}
+
+.brand-dark {
+    color: var(--navy-dark);
+    font-weight: 800;
+}
+
+.brand-green {
+    color: var(--emerald);
+    font-weight: 800;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+    background: var(--emerald-light);
+    color: var(--emerald);
+}
+
+.nav-item.active {
+    background: var(--emerald);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 157, 118, 0.25);
+}
+
+.navbar-profile {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--emerald);
+    display: flex;
+    align-items: center;
     justify-content: center;
+    box-shadow: 0 3px 8px rgba(15, 157, 118, 0.25);
+}
+
+
+/* ======================================
+   CONTAINER PRINCIPAL E BANNER HERO
+====================================== */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 560px;
+    margin: 26px auto 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-banner {
+    width: 100%;
+    background: linear-gradient(135deg, #e2f7f1 0%, #d4f3ea 100%);
+    border: 1px solid #c7eee2;
+    border-radius: 22px;
+    padding: 18px 28px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 8px 24px rgba(15, 157, 118, 0.07);
+}
+
+.hero-illustration {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    text-align: left;
+}
+
+.hero-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.hero-content h1 {
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.6px;
+}
+
+.title-dark {
+    color: var(--navy-dark);
+    font-weight: 800;
+}
+
+.title-green {
+    color: var(--emerald);
+    font-weight: 800;
+}
+
+.hero-sparkles {
+    margin-top: -6px;
+}
+
+.subtitle {
+    color: #3b5568;
+    font-size: 15px;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+
+/* ======================================
+   CARDS (LOGIN, CONTROLE E ALARME)
+====================================== */
+
+.controle-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    width: 100%;
+    background: var(--card-bg);
+    padding: 26px 28px;
+    border-radius: 20px;
+    border: 1px solid #edf4f2;
+    box-shadow: 0 10px 28px rgba(15, 56, 84, 0.06);
+    text-align: left;
+}
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.card-header-text h2 {
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.descricao {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-bottom: 0;
+}
+
+/* Ícone barras verdes do card "Acesse sua conta" */
+.signal-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 28px;
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+
+.signal-bars .bar {
+    width: 5px;
+    background: var(--emerald);
+    border-radius: 3px;
+}
+
+.signal-bars .bar-1 {
+    height: 11px;
+}
+
+.signal-bars .bar-2 {
+    height: 18px;
+}
+
+.signal-bars .bar-3 {
+    height: 25px;
+}
+
+.alarm-badge {
+    flex-shrink: 0;
+    display: flex;
     align-items: center;
 }
 
 
 /* ======================================
-   CONTAINER
-====================================== */
-
-.container {
-    text-align: center;
-    width: 90%;
-    max-width: 400px;
-}
-
-h1 {
-    color: #079c91;
-    font-size: 32px;
-}
-
-.subtitle {
-    color: #64748b;
-    margin: 10px 0 30px;
-}
-
-
-/* ======================================
-   CARD
-====================================== */
-
-.card {
-    background: white;
-    padding: 35px 25px;
-    border-radius: 18px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-h2 {
-    color: #202d36;
-    margin-bottom: 15px;
-}
-
-.descricao {
-    color: #64748b;
-    margin-bottom: 25px;
-}
-
-
-/* ======================================
-   CAMPOS DE LOGIN
+   CAMPOS DE FORMULÁRIO COM ÍCONES
 ====================================== */
 
 form {
@@ -73,50 +325,92 @@ form {
 
 label {
     display: block;
-    color: #202d36;
-    font-weight: bold;
-    margin-bottom: 8px;
+    color: var(--text-main);
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 13px;
 }
 
-input {
+.input-icon-wrap {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+.input-icon-wrap input {
+    padding-left: 42px;
+    margin-bottom: 0;
+}
+
+input,
+select {
     width: 100%;
-    padding: 14px;
-    margin-bottom: 20px;
-
-    border: 1px solid #dce3e8;
-    border-radius: 9px;
-
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 999px;
     font-size: 14px;
     outline: none;
+    background: #fcfdfd;
+    color: var(--text-main);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-input:focus {
-    border-color: #079c91;
+input:focus,
+select:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(15, 157, 118, 0.12);
+    background: #ffffff;
 }
 
 
 /* ======================================
-   BOTÕES
+   BOTÕES (ESTILO PÍLULA DA IMAGEM)
 ====================================== */
 
 button {
-    background: #079c91;
-    color: white;
-
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     border: none;
-    padding: 15px 25px;
-
-    border-radius: 10px;
-
-    font-size: 15px;
-    font-weight: bold;
-
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
     width: 100%;
+    transition: all 0.2s ease;
 }
 
-button:hover {
-    background: #067d75;
+.btn-primary {
+    background: var(--emerald);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 157, 118, 0.22);
+}
+
+.btn-primary:hover {
+    background: var(--emerald-hover);
+}
+
+.btn-outline {
+    background: #ffffff;
+    color: var(--emerald);
+    border: 1.5px solid #cbd5e1;
+    margin-top: 10px;
+}
+
+.btn-outline:hover {
+    border-color: var(--emerald);
+    background: var(--emerald-light);
 }
 
 button:disabled {
@@ -130,54 +424,199 @@ button:disabled {
 ====================================== */
 
 #mensagemLogin {
-    color: #079c91;
-    margin-top: 18px;
-    font-size: 14px;
+    color: var(--emerald);
+    margin-top: 14px;
+    font-size: 13.5px;
+    text-align: center;
+    font-weight: 600;
 }
 
 
 /* ======================================
-   LÂMPADA
+   CARDS DAS 2 LÂMPADAS
 ====================================== */
 
-.lampada {
-    font-size: 60px;
-    margin-bottom: 15px;
-    opacity: 0.4;
-}
-
-.status {
-    color: #64748b;
-    margin-bottom: 25px;
+.lampadas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
 }
 
 .lampadaItem {
-    padding-bottom: 25px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #e2e8f0;
+    background: #f8fcfb;
+    border: 1px solid #e2f1ec;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lampada {
+    font-size: 52px;
+    margin-bottom: 10px;
+    opacity: 0.4;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.lampadaItem h2 {
+    font-size: 18px;
+    color: var(--navy-dark);
+    margin-bottom: 6px;
+}
+
+.status {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 16px;
 }
 
 
 /* ======================================
-   BOTÃO SAIR
+   AGENDA / ALARME AUTOMÁTICO
+====================================== */
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.status-alarme {
+    text-align: center;
+    color: var(--emerald);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 14px;
+    margin-bottom: 8px;
+}
+
+.lista-agendamentos {
+    list-style: none;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.item-agendamento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fcfb;
+    border: 1px solid #d9efe8;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+.item-agendamento-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.item-agendamento-titulo {
+    font-weight: 700;
+    color: var(--emerald);
+}
+
+.item-agendamento-horarios {
+    color: #475569;
+}
+
+.botaoRemoverItem {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: #ef4444;
+    color: #ffffff;
+    border-radius: 999px;
+}
+
+.botaoRemoverItem:hover {
+    background: #dc2626;
+}
+
+.agenda-acoes-json {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.botaoSecundario {
+    flex: 1 1 45%;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 999px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 0;
+    border: 1px solid #e2e8f0;
+}
+
+.botaoSecundario:hover {
+    background: #e2e8f0;
+}
+
+.label-importar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ======================================
+   BOTÃO SAIR E RODAPÉ
 ====================================== */
 
 .botaoSair {
-    margin-top: 15px;
     background: #64748b;
+    color: #ffffff;
 }
 
 .botaoSair:hover {
     background: #475569;
 }
 
-
-/* ======================================
-   RODAPÉ
-====================================== */
-
 .conexao {
-    margin-top: 25px;
+    margin-top: 22px;
     color: #94a3b8;
     font-size: 13px;
+    text-align: center;
+}
+
+
+/* ======================================
+   RESPONSIVIDADE
+====================================== */
+
+@media (max-width: 640px) {
+    .navbar-links {
+        display: none;
+    }
+
+    .hero-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-title-wrap {
+        justify-content: center;
+    }
+
+    .lampadas-grid,
+    .horarios-grid {
+        grid-template-columns: 1fr;
+    }
 }

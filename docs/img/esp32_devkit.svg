@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="100%" height="100%" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf9"/>
+      <stop offset="100%" stop-color="#e2f2ee"/>
+    </linearGradient>
+    <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="420" rx="18" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="300" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#133854">ESP32 DevKit V1 (ESP-WROOM-32)</text>
+  <text x="300" y="54" text-anchor="middle" font-size="13" fill="#475569">Microcontrolador Wi-Fi + Bluetooth Dual Core 240 MHz</text>
+
+  <!-- PCB Board -->
+  <g filter="url(#shadow)">
+    <rect x="200" y="75" width="200" height="310" rx="12" fill="url(#pcb)" stroke="#334155" stroke-width="2"/>
+    <!-- Mounting holes -->
+    <circle cx="215" cy="90" r="6" fill="#0f172a" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="385" cy="90" r="6" fill="#0f172a" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="215" cy="370" r="6" fill="#0f172a" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="385" cy="370" r="6" fill="#0f172a" stroke="#d97706" stroke-width="2.5"/>
+
+    <!-- Antenna area -->
+    <rect x="235" y="80" width="130" height="36" rx="4" fill="#111827" stroke="#374151" stroke-width="1"/>
+    <path d="M250 105 V90 H268 V105 H286 V90 H304 V105 H322 V90 H345" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- ESP-WROOM-32 Metallic Shield -->
+    <rect x="232" y="118" width="136" height="112" rx="6" fill="url(#metal)" stroke="#64748b" stroke-width="2"/>
+    <text x="300" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">ESP-WROOM-32</text>
+    <text x="300" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Wi-Fi / BLE SoC</text>
+    <rect x="260" y="195" width="80" height="18" rx="3" fill="#94a3b8" opacity="0.4"/>
+    <text x="300" y="208" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">ESPRESSIF</text>
+
+    <!-- CP2102 USB-Serial Chip -->
+    <rect x="282" y="265" width="36" height="36" rx="3" fill="#090d16" stroke="#475569" stroke-width="1.2"/>
+    <text x="300" y="286" text-anchor="middle" font-size="8" fill="#94a3b8">CP2102</text>
+
+    <!-- Voltage Regulator AMS1117 -->
+    <rect x="242" y="268" width="24" height="30" rx="2" fill="#090d16" stroke="#475569" stroke-width="1"/>
+    <text x="254" y="286" text-anchor="middle" font-size="6.5" fill="#94a3b8">3.3V</text>
+
+    <!-- LEDs -->
+    <circle cx="342" cy="318" r="4" fill="#ef4444"/>
+    <text x="342" y="332" text-anchor="middle" font-size="7" fill="#cbd5e1">PWR</text>
+    <circle cx="258" cy="318" r="4" fill="#3b82f6"/>
+    <text x="258" y="332" text-anchor="middle" font-size="7" fill="#cbd5e1">D2</text>
+
+    <!-- EN and BOOT buttons -->
+    <rect x="235" y="340" width="26" height="18" rx="3" fill="#cbd5e1" stroke="#475569"/>
+    <circle cx="248" cy="349" r="5" fill="#1e293b"/>
+    <text x="248" y="368" text-anchor="middle" font-size="8" font-weight="700" fill="#e2e8f0">EN</text>
+
+    <rect x="339" y="340" width="26" height="18" rx="3" fill="#cbd5e1" stroke="#475569"/>
+    <circle cx="352" cy="349" r="5" fill="#1e293b"/>
+    <text x="352" y="368" text-anchor="middle" font-size="8" font-weight="700" fill="#e2e8f0">BOOT</text>
+
+    <!-- USB Connector -->
+    <rect x="274" y="352" width="52" height="40" rx="4" fill="url(#metal)" stroke="#64748b" stroke-width="2"/>
+    <text x="300" y="376" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">USB</text>
+
+    <!-- Left and Right Pin Headers -->
+    <g fill="#fbbf24" stroke="#b45309" stroke-width="1">
+      <rect x="206" y="122" width="10" height="10" rx="2"/>
+      <rect x="206" y="144" width="10" height="10" rx="2"/>
+      <rect x="206" y="166" width="10" height="10" rx="2"/>
+      <rect x="206" y="188" width="10" height="10" rx="2"/>
+      <rect x="206" y="210" width="10" height="10" rx="2"/>
+      <rect x="206" y="232" width="10" height="10" rx="2"/>
+      <rect x="206" y="254" width="10" height="10" rx="2"/>
+      <rect x="206" y="276" width="10" height="10" rx="2"/>
+      <rect x="206" y="298" width="10" height="10" rx="2"/>
+      <rect x="206" y="320" width="10" height="10" rx="2"/>
+
+      <rect x="384" y="122" width="10" height="10" rx="2"/>
+      <rect x="384" y="144" width="10" height="10" rx="2"/>
+      <rect x="384" y="166" width="10" height="10" rx="2"/>
+      <rect x="384" y="188" width="10" height="10" rx="2"/>
+      <rect x="384" y="210" width="10" height="10" rx="2"/>
+      <rect x="384" y="232" width="10" height="10" rx="2"/>
+      <rect x="384" y="254" width="10" height="10" rx="2"/>
+      <rect x="384" y="276" width="10" height="10" rx="2"/>
+      <rect x="384" y="298" width="10" height="10" rx="2"/>
+      <rect x="384" y="320" width="10" height="10" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Pin Callouts Left (Project Pins!) -->
+  <!-- GPIO 33 -->
+  <line x1="170" y1="193" x2="206" y2="193" stroke="#0f9d76" stroke-width="2.5"/>
+  <rect x="22" y="178" width="148" height="30" rx="8" fill="#0f9d76"/>
+  <text x="96" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GPIO 33 → RELÉ 2</text>
+
+  <!-- GPIO 25 -->
+  <line x1="170" y1="215" x2="206" y2="215" stroke="#0f9d76" stroke-width="2.5"/>
+  <rect x="22" y="200" width="148" height="30" rx="8" fill="#0f9d76"/>
+  <text x="96" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GPIO 25 → RELÉ 1</text>
+
+  <!-- GPIO 14 -->
+  <line x1="170" y1="259" x2="206" y2="259" stroke="#f59e0b" stroke-width="2.5"/>
+  <rect x="22" y="244" width="148" height="30" rx="8" fill="#f59e0b"/>
+  <text x="96" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GPIO 14 → BUZZER</text>
+
+  <!-- VIN / 5V -->
+  <line x1="170" y1="325" x2="206" y2="325" stroke="#ef4444" stroke-width="2.5"/>
+  <rect x="22" y="310" width="148" height="30" rx="8" fill="#ef4444"/>
+  <text x="96" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">VIN / 5V → VCC</text>
+
+  <!-- Pin Callouts Right -->
+  <!-- GND -->
+  <line x1="394" y1="325" x2="430" y2="325" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="430" y="310" width="148" height="30" rx="8" fill="#1e293b"/>
+  <text x="504" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">GND → Terra Comum</text>
+
+  <!-- 3V3 -->
+  <line x1="394" y1="281" x2="430" y2="281" stroke="#0284c7" stroke-width="2.5"/>
+  <rect x="430" y="266" width="148" height="30" rx="8" fill="#0284c7"/>
+  <text x="504" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3V3 → Saída 3.3V</text>
+</svg>
