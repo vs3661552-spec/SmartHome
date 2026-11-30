@@ -12,13 +12,13 @@ import {
 
 // Configurações do projeto carregadas do .env
 const firebaseConfig = {
-    apiKey: "AIzaSyCraHNuvxl2BcvtLZrcm-dAccNyutQK81c",
-    authDomain: "snct-26-smarthome.firebaseapp.com",
-    databaseURL: "https://snct-26-smarthome-default-rtdb.firebaseio.com",
-    projectId: "snct-26-smarthome",
-    storageBucket: "snct-26-smarthome.firebasestorage.app",
-    messagingSenderId: "642988013805",
-    appId: "1:642988013805:web:dc1657cae7b4dc8da4b4e4"
+    apiKey: "AIzaSyCWtKMLZDq6-nuEL-2xoXJcQc2OeUIN52w",
+    authDomain: "smarthome-a8707.firebaseapp.com",
+    databaseURL: "https://smarthome-a8707-default-rtdb.firebaseio.com",
+    projectId: "smarthome-a8707",
+    storageBucket: "smarthome-a8707.firebasestorage.app",
+    messagingSenderId: "26334434176",
+    appId: "1:26334434176:web:fc7adf6f688d1c1b086765"
 };
 
 // Inicializa o Firebase
